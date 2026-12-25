@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use cases: Solution Alternatives Partner</title>
+<meta name="claude:search" content="Examples for Solution Alternatives Partner, a page that helps teams compare at least five solutions with an AI assistant. Three tried cases, each with a small bar chart of the result, what worked and what did not, then a table of uses not tried yet, poor fits, and overall strengths and weaknesses. Navy, clay and white, set in Palatino.">
+<meta name="description" content="Three cases tried with Solution Alternatives Partner, what worked and what did not, and other uses that are likely to suit it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14202b);--ink:light-dark(#111,#f1f3f5);--navy:light-dark(#2E4A63,#a9c6df);--clay:light-dark(#A8542B,#e39a75);--soft:light-dark(#d5dae0,#3a4a58);--tint:light-dark(#edf1f5,#1c2c3a);--warm:light-dark(#f8ede6,#3a2a22);--quiet:light-dark(#4f4e49,#b9c2ca);--btn:light-dark(#2E4A63,#37597a);--field:light-dark(#fff,#0f1922);--edge:light-dark(#7d8b98,#6e8ba3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] header{background:#0d1720}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0d1720}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;overflow-x:clip}
+.w{max-width:1180px;margin:auto;padding:0 20px}
+header{background:#2E4A63;color:#fff;border-bottom:4px solid #C96A3F;padding:18px 0 34px}
+:root[data-theme=dark] header{background:#0d1720}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0d1720}}
+header a{color:#fff}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:26px 0 12px}
+.lede{font-size:clamp(19px,2.1vw,23px);line-height:1.35;margin:0;max-width:38em}
+h2{color:var(--navy);font-size:29px;line-height:1.2;margin:46px 0 8px}
+h3{color:var(--navy);font-size:23px;line-height:1.25;margin:0 0 4px}
+h4{color:var(--navy);font-size:17px;margin:16px 0 4px}
+p{margin:0 0 12px;max-width:46em}ul{margin:0 0 12px;padding-left:20px}li{margin:0 0 6px}a{color:var(--navy)}
+.hint{color:var(--quiet);font-size:16px}
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 48px;border-top:1px solid var(--soft);padding:26px 0 18px}
+.tag{color:var(--clay);font-weight:bold;margin:0 0 10px}
+.res{background:var(--tint);border-radius:8px;padding:18px 20px;align-self:start}
+.res ol{list-style:none;margin:10px 0 12px;padding:0}.res li{margin:0 0 12px;line-height:1.3}
+.res b{font-weight:normal;display:flex;align-items:center;gap:8px}.res i{height:18px;border-radius:3px;background:var(--edge)}.res .on i{background:#C96A3F}.res .on span{font-weight:bold}
+.res p:last-child{margin:0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--soft);font-size:16px;line-height:1.4}thead th{color:var(--navy)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:5px;background:var(--btn);color:#fff;font-weight:bold;text-decoration:none}
+:focus-visible{outline:3px solid #C96A3F;outline-offset:2px}
+footer{border-top:1px solid var(--soft);margin-top:44px;padding:20px 0 40px;font-size:15px}
+@media(max-width:820px){article,.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--soft)}tbody th,td{display:block;border:0;padding:0 0 4px}tbody th{font-size:18px;color:var(--navy)}td::before{content:attr(data-l) ": ";font-weight:bold}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="index.html">← Solution Alternatives Partner</a>
+<h1>How it has been used so far</h1>
+<p class="lede">Three problems, each taken from start to finish on December 25, 2026. Each one showed something that works and something that fell short.</p>
+</div></header>
+<main class="w">
+
+<h2>Cases we have tried</h2>
+<p class="hint">One person, the page's author, ran all three in Gemini. No student team or nonprofit staff has been observed using it yet. Names and identifying details are left out.</p>
+
+<article id="grants">
+<div>
+<h3>A tool to adapt grant materials</h3>
+<p class="tag">Nonprofit. Started from a known problem, with no written specification</p>
+<p>Staff lose hours reworking the same materials for each new grant. They want a tool that reads the funder's request and their own files, then drafts what to submit within their policies.</p>
+<h4>What worked</h4>
+<ul>
+<li><strong>It changed a first impression.</strong> The early favorite was to recruit a skilled volunteer. After ranking, the simplest idea came first: give an AI assistant the materials directly, and see how far it gets.</li>
+<li><strong>It named the question that could stop the project:</strong> do the organization's privacy and AI policies allow its materials to be uploaded at all?</li>
+<li><strong>It left a next step and a backup,</strong> with the volunteer held in reserve.</li>
+</ul>
+<h4>What didn't</h4>
+<ul>
+<li>Three of the five solutions were set aside before ranking, and the record gives no reason for any of them. Say why as you go, or you will not remember.</li>
+<li>All ten criteria were rated 4 or 5, so nothing was left out. Ten rankings are a lot for two solutions.</li>
+</ul>
+</div>
+<div class="res">
+<h4 style="margin-top:0">Result: 2 solutions ranked on 10 criteria</h4>
+<ol>
+<li class="on"><span>Prompt an AI assistant directly (carried forward)</span><b><i style="width:52%"></i>14</b></li>
+<li><span>Recruit a skilled volunteer (backup, first favorite)</span><b><i style="width:59%"></i>16</b></li>
+</ol>
+<p class="hint">The number adds up each solution's place on every criterion. The lowest is the most preferred.</p>
+<p><strong>Set aside:</strong> buy an existing tool; a shared library of tested prompts; a simple automated workflow.</p>
+</div>
+</article>
+
+<article id="parking">
+<div>
+<h3>A better parking area beside a sports venue</h3>
+<p class="tag">Engineering, senior design. Started from a written needs specification</p>
+<p>A student team has a long report on improving an existing site: parking, drainage, lighting, access and a possible new building. Which direction should it take?</p>
+<h4>What worked</h4>
+<ul>
+<li><strong>It read a long document</strong> and used its limits and requirements, with page numbers.</li>
+<li><strong>Ranking separated the solutions clearly.</strong> The smallest change came well ahead of the full rebuild.</li>
+<li><strong>It suggested a sensible combination:</strong> do the basic improvements first, and leave room for the green features and a building later.</li>
+</ul>
+<h4>What didn't, and what we changed</h4>
+<ul>
+<li>The assistant supplied all five solutions, because the page allowed "none yet". It now asks for at least two ideas of yours before it offers any.</li>
+<li>The best-placed solution left out the building the specification asks for, and this came up only as a question at the end. The assistant is now told to check this before any ranking.</li>
+<li>One weighted total was added up wrongly. The order did not change. The assistant is now told to show its arithmetic, but check it yourself.</li>
+</ul>
+</div>
+<div class="res">
+<h4 style="margin-top:0">Result: 3 solutions ranked on 8 criteria</h4>
+<ol>
+<li class="on"><span>Smallest change: paving, lighting, access and basic drainage (carried forward)</span><b><i style="width:41%"></i>11</b></li>
+<li class="on"><span>Green drainage first, smaller building later (carried forward, first favorite)</span><b><i style="width:59%"></i>16</b></li>
+<li><span>Full rebuild in phases</span><b><i style="width:78%"></i>21</b></li>
+</ol>
+<p><strong>Set aside:</strong> a parking garage on a smaller footprint; a different building structure with underground drainage.</p>
+</div>
+</article>
+
+<article id="microplastics">
+<div>
+<h3>Microplastics in sewage treatment</h3>
+<p class="tag">Engineering, course project. Started by exploring, with no set goal</p>
+<p>The starting point was some reading about microplastics, and a question: could treatment plants remove them at a reasonable cost? There was an interest, but no goal and no specification.</p>
+<h4>What worked</h4>
+<ul>
+<li><strong>It turned an interest into a goal:</strong> compare treatment at the plant with stopping plastics at the source.</li>
+<li><strong>The user added a criterion,</strong> least harm to the environment, and it became one of the two most important.</li>
+<li><strong>It added a different kind of idea:</strong> better handling of the plant's solids, which placed first.</li>
+</ul>
+<h4>What didn't, and what we changed</h4>
+<ul>
+<li>The best-placed solution was not chosen, and nothing said so. You are free to choose another, but the record now points it out and gives your reason.</li>
+<li>Stopping plastics at the source was set aside, although the goal was to compare it. The assistant is now told to point out a conflict like that.</li>
+<li>Ranking on one criterion after another felt endless. The page now shows how many decisions lie ahead, and you can rank all at once or stop early.</li>
+</ul>
+</div>
+<div class="res">
+<h4 style="margin-top:0">Result: 4 solutions ranked on 9 criteria</h4>
+<ol>
+<li><span>Better handling of solids</span><b><i style="width:63%"></i>17</b></li>
+<li class="on"><span>Filter with sensors as a last stage (carried forward)</span><b><i style="width:70%"></i>19</b></li>
+<li class="on"><span>Biological treatment, such as a wetland (carried forward, first favorite)</span><b><i style="width:78%"></i>21</b></li>
+<li><span>Chemical treatment</span><b><i style="width:100%"></i>27</b></li>
+</ol>
+<p class="hint">This early version gave no totals. We added them up afterward from its record.</p>
+<p><strong>Set aside:</strong> stop plastics at the source.</p>
+</div>
+</article>
+
+<h2>Uses that are likely to suit it</h2>
+<p><strong>We have not tried any of these.</strong> We expect them to work because each has several possible answers, limits that can be stated, and people who must live with the choice. The page already has criteria and examples for each type of project.</p>
+<table>
+<thead><tr><th scope="col">Situation</th><th scope="col">Start with</th><th scope="col">Why it should suit</th><th scope="col">Watch for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Volunteers leave after two months</th><td data-l="Start with">We know the problem</td><td data-l="Why it should suit">Closest to the grant case. Staff already have ideas, but judge them by habit</td><td data-l="Watch for">Ask volunteers first. The tool can't tell you why they leave</td></tr>
+<tr><th scope="row">Choosing a donor database or other software</th><td data-l="Start with">We know the problem</td><td data-l="Why it should suit">Budget, privacy and staff time are firm limits that rule choices out early</td><td data-l="Watch for">Check prices and features with the seller. An AI assistant may be out of date</td></tr>
+<tr><th scope="row">A board deciding what to do when a grant ends</th><td data-l="Start with">We're rethinking our solution</td><td data-l="Why it should suit">It counts only what remains to be spent, and records the reasons for the board</td><td data-l="Watch for">Keep names, salaries and personnel matters out</td></tr>
+<tr><th scope="row">A senior design team whose first concept failed a review</th><td data-l="Start with">We're rethinking our solution</td><td data-l="Why it should suit">The current design is compared fairly with the alternatives, not simply defended</td><td data-l="Watch for">It doesn't size or calculate anything</td></tr>
+<tr><th scope="row">Patients who miss their second visit</th><td data-l="Start with">We know the problem</td><td data-l="Why it should suit">Many kinds of answer: calls, hours, transport, language</td><td data-l="Watch for">Programs only, never one person's care. Use no patient information</td></tr>
+<tr><th scope="row">Families who don't hear about a free program</th><td data-l="Start with">We know the problem</td><td data-l="Why it should suit">Fairness and community support are among its criteria</td><td data-l="Watch for">Have the families' view in the room, not only the staff's</td></tr>
+<tr><th scope="row">Choosing a method for a science project</th><td data-l="Start with">We're exploring</td><td data-l="Why it should suit">It weighs a sound method against time, equipment and ethics review</td><td data-l="Watch for">Confirm the method with someone who has used it</td></tr>
+<tr><th scope="row">A small business with a slow season</th><td data-l="Start with">We know the problem</td><td data-l="Why it should suit">It compares unlike ideas, such as new products, hours or partners</td><td data-l="Watch for">Any figure for sales or cost is a guess until you check it</td></tr>
+<tr><th scope="row">The structure of a story, or a fair way to share something scarce</th><td data-l="Start with">We're exploring</td><td data-l="Why it should suit">The arts and philosophy have their own criteria</td><td data-l="Watch for">Least like anything we have tried. Ranking may suit it less than discussion</td></tr>
+</tbody></table>
+<p style="margin-top:14px">Two features also need a first real test: a second round that starts from an earlier record, and a group working together at one screen.</p>
+
+<h2>Uses that don't suit it</h2>
+<ul>
+<li><strong>The decision is already made,</strong> and you only need reasons for it.</li>
+<li><strong>Only one solution is possible,</strong> or the choice is small and easy to reverse.</li>
+<li><strong>You need the finished work:</strong> calculations, drawings, code or a complete proposal.</li>
+<li><strong>It concerns one person's health, job, or legal or money troubles,</strong> or anyone's safety. Go to someone qualified.</li>
+</ul>
+
+<h2>Strengths and weaknesses so far</h2>
+<div class="pair">
+<div><h4>Strengths</h4><ul>
+<li>It puts unlike solutions side by side and judges them on the same criteria.</li>
+<li>In all three cases, the first favorite did not come first once the solutions were ranked.</li>
+<li>It works from a rough interest, a known problem or a long specification.</li>
+<li>It ends with a written record: the choice, the reasons and what to find out next.</li>
+</ul></div>
+<div><h4>Weaknesses</h4><ul>
+<li>It takes real thought, and more criteria mean more decisions.</li>
+<li>The result is only as good as your rankings. It shows your judgment. It does not prove you right.</li>
+<li>Places show order, not how much better one solution is. Treat a small difference as a tie.</li>
+<li>AI assistants make mistakes with facts and arithmetic, and may not follow every instruction.</li>
+</ul></div>
+</div>
+<p style="margin-top:22px"><a class="btn" href="index.html">Start with your own problem</a></p>
+</main>
+<footer><div class="w"><p>Solution Alternatives Partner · Version SA01h, updated December 25, 2026 · <a href="index.html">Back to the start page</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p></div></footer>
+</body>
+</html>

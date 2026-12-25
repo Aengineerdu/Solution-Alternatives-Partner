@@ -92,6 +92,7 @@ label.q,.q{display:block;font-weight:bold;color:var(--navy);margin:20px 0 6px}
 summary{cursor:pointer;color:var(--navy);font-weight:bold;padding:8px 0}
 footer{border-top:1px solid var(--soft);padding:22px 0 40px;font-size:15px}
 footer li{overflow-wrap:anywhere}
+.intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 30px}.intro section{border-radius:8px;padding:18px 22px}.intro h2{font-size:21px}.intro p:last-child{margin:0}.first{background:var(--tint)}.first .btn{margin-top:4px}.think{background:var(--warm)}@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr)}}.over{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .funnel{display:grid;gap:12px}.funnel>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center}.funnel p{margin:0;font-size:16px;line-height:1.25}.funnel p b{color:#A8542B}.funnel span{display:flex;gap:6px}.funnel i{flex:1;height:30px;border-radius:4px;background:#8fb0cb;border:2px solid #8fb0cb}.funnel i.off{background:none;border:2px dashed #b9c6d1}.funnel i.win{background:#C96A3F;border-color:#C96A3F}figcaption{margin-bottom:20px}
 .topics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .fix .note{grid-column:1/-1}
@@ -139,20 +140,20 @@ footer li{overflow-wrap:anywhere}
 <footer><div class="w">
 <p><strong>Your answers stay in this browser.</strong> There is no sign-in, and no AI runs on this page: it follows fixed rules. Nothing you type is sent anywhere. This tab remembers your answers if you refresh, and forgets them when you close it. GitHub, which hosts the page, can see that a browser loaded it. Once you give the brief to an AI assistant, that assistant's terms apply.</p>
 <p><strong>If someone is being harassed, threatened or is unsafe,</strong> don't use this tool. Students: talk to your instructor or your university's support services. Staff and volunteers: talk to the person responsible for your group, or your board chair. If anyone is in danger, call your local emergency number. In the US, you can call or text 988 at any time.</p>
-<details><summary>For instructors and project leaders</summary>
+<details><summary>For instructors, supervisors and project leaders</summary>
 <p>To try the page, choose <button type="button" class="link" id="example">Load the example project</button>. It is fictional, and its answers have six planted flaws: a finish date before the next decision, a firm budget with no amount, a cost criterion rated low although the budget is firm, approvals not settled for a built project, the same idea entered twice, and a needs specification that is mentioned but not listed as a document.</p>
 <p>The page supports these learning objectives, which for engineering courses relate to ABET Student Outcome 2 (engineering design):</p>
 <ul><li>Separate firm limits from preferences (step 2).</li><li>Match the solution's level of detail to the product, the time and the skills available (steps 3 and 4).</li><li>Decide which criteria matter before judging solutions (step 5).</li><li>Generate and compare at least five different solutions, and give reasons for a choice (step 6 and your AI assistant).</li></ul>
 <p>If your course requires the ten-criteria matrix, ask users to choose the engineering type and add no criteria of their own, then choose "All ten" and "Score 1 to 10" in step 5. The assistant then writes the matrix with Average and Delta, and a CSV file.</p>
 <p>Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
 <details><summary>Sources</summary><p>The ten criteria, the matrix and the rules for users' choices come from the instructions (v03) and knowledge reference (v02) of the earlier chat version, called Solutions Alternatives Partner (November 15, 2026). This version adds the importance ratings and the step-by-step narrowing. Engineering projects use the ten criteria from the knowledge reference, two of them reworded so that more is always better. Each other type of project uses ten chosen from a larger list written for this page. Those lists are drafts.</p></details>
-<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
+<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'SA01f',date:'2026-12-25'};
+const VERSION={name:'SA01h',date:'2026-12-25'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -214,6 +215,8 @@ const LIMITS={
  people:['People affected','must be usable by someone in a wheelchair','people'],
  upkeep:['Upkeep after delivery','volunteers must be able to maintain it','lasting']};
 const DEPTHS=[['direction','Choose a direction to explore'],['develop','Choose one or two to develop'],['approve','Be ready for approval or funding'],['unsure','Not sure']];
+// Whom users answer to: an instructor on a course, a supervisor anywhere else. The saved value stays the same
+const boss=()=>S.kind==='student'||S.kind==='both'||!S.kind&&S.field!=='npo'?'instructor':'supervisor';
 const DECIDERS=['Us','Our instructor','A client or sponsor','A board','A public agency'];
 const CHANGED=['The cost','The requirements','A test or review result','The client or partner','The site or the rules','The time we have','We have doubts'];
 const SIZES=['1–2','3–4','5–7','8 or more'],HOURS=['About 3','About 5','About 8','12 or more','Not sure'];
@@ -316,7 +319,8 @@ const limName=k=>k==='site'&&!isEng()?'Place or setting':LIMITS[k][0],limEx=k=>f
 const newField=old=>{const a=ids(old),r=S.rates;S.rates=ids(S.field).map(x=>a.includes(x)?r[a.indexOf(x)]:0);S.areas=[];S.area='';S.skills=S.skills.filter(x=>SKILLS.includes(x)||fld().d.includes(x));if(!products().some(x=>x[0]===S.product))S.product=''};
 const products=()=>[...fld().prod,['unsure','Not sure yet']];
 /* ---------- STATE ---------- */
-const fresh=()=>({step:0,max:0,start:'',question:'',field:'',areas:[],area:'',kind:'',who:'',conf:'',ai:'',round:1,prev:'',different:'',oldIdeas:'',problem:'',affected:'',current:'',changed:[],spent:'',limits:{},notes:{},product:'',depth:'',deciders:[],msName:'',msDate:'',finalDate:'',size:'',hours:'',skills:[],rates:Array(10).fill(0),own:[],cv:2,level:0,mode:'rank',ideas:[],noIdeas:false,hasDocs:'',docs:[],way:'copy',nid:1});
+const fresh=()=>({step:0,max:0,start:'',question:'',field:'',areas:[],area:'',kind:'',who:'',conf:'',ai:'',round:1,prev:'',different:'',oldIdeas:'',problem:'',affected:'',current:'',changed:[],spent:'',limits:{},notes:{},product:'',depth:'',deciders:[],msName:'',msDate:'',finalDate:'',size:'',hours:'',skills:[],rates:Array(10).fill(0),own:[],cv:2,level:0,mode:'rank',ideas:[],few:false,hasDocs:'',docs:[],way:'',nid:1});
+// way: 'word' keeps documents (brief as a file, record as a file). 'copy' is one copy and paste, with nothing saved. Empty until users choose
 let S=fresh();
 const KEY='sap-sa01';
 const valid=o=>o&&typeof o==='object'&&!Array.isArray(o);
@@ -325,7 +329,7 @@ function restore(o){const f=fresh();if(!valid(o))return f;
   if(!Object.hasOwn(STARTS,f.start))f.start='';if(!Object.hasOwn(K,f.kind))f.kind='';if(!Object.hasOwn(FIELDS,f.field))f.field='';if(f.product!=='unsure'&&!(FIELDS[f.field]||FIELDS.eng).prod.some(x=>x[0]===f.product))f.product='';
   const lim={},notes={};for(const k in LIMITS){if(['f','c','u'].includes(f.limits[k]))lim[k]=f.limits[k];if(typeof f.notes[k]==='string')notes[k]=f.notes[k]}f.limits=lim;f.notes=notes;
   f.rates=Array.from({length:10},(_,i)=>[-1,1,2,3,4,5].includes(f.rates[i])?f.rates[i]:0);if(![0,1,2,3,4,5].includes(f.level))f.level=0;if(o.cv!==2&&f.field&&f.field!=='eng'){f.rates=Array(10).fill(0);f.level=0}f.cv=2;
-  if(f.mode!=='score')f.mode='rank';if(f.way!=='word')f.way='copy';
+  if(f.mode!=='score')f.mode='rank';if(!['copy','word'].includes(f.way))f.way='';
   for(const k of ['changed','deciders','skills','areas'])f[k]=f[k].map(String);
   const rows=(a,ks)=>a.filter(valid).map(t=>({id:+t.id||0,...Object.fromEntries(ks.map(k=>[k,String(t[k]||'')]))}));
   f.ideas=rows(f.ideas,['text']);f.own=f.own.filter(valid).slice(0,OWN).map(t=>({id:+t.id||0,name:String(t.name||''),text:String(t.text||''),rate:[1,2,3,4,5].includes(t.rate)?t.rate:0}));f.docs=rows(f.docs,['name','type','look']);for(const x of f.docs)if(!Object.hasOwn(DOCS,x.type))x.type='';
@@ -363,12 +367,15 @@ const suggested=()=>[5,4,3,2,1].find(l=>cnt(l)>=3)||(cnt(1)?1:0);
 const level=()=>S.level&&cnt(S.level)?S.level:suggested();
 // The criteria in use, most important first. Empty until all are rated.
 const chosen=()=>rated()?all().filter(i=>rate(i)>=level()).sort((a,b)=>rate(b)-rate(a)||a-b):[];
-const ideas=()=>S.noIdeas?[]:S.ideas.filter(x=>x.text.trim());
+const ideas=()=>S.ideas.filter(x=>x.text.trim());
+const plain=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(a|an|the)\b/g,'').replace(/\s+/g,' ').trim();
 const mine=()=>ideas().length+(S.start==='rethink'&&S.current.trim()?1:0);
+// Users bring at least two different ideas before the assistant offers any. How many are still missing
+const short=()=>again()?0:Math.max(0,2-new Set([...ideas().map(x=>x.text),S.start==='rethink'?S.current:''].map(plain).filter(Boolean)).size);
 const adds=()=>again()?2:Math.max(2,5-mine());
 const total=()=>again()?Math.max(5,ideas().length+2):mine()+adds();
 // Decisions users make in the assistant: confirm, first impression, screen, compare, decide. Choosing criteria is one more when none are chosen here
-function cost(n,mode){const t=total(),extra=S.start==='explore'?1:0;return (mode==='score'?1+t+1+n*t+1:1+1+1+n+1)+extra}
+function cost(n,mode){const t=total(),extra=(S.start==='explore'?1:0)+(short()?1:0);return (mode==='score'?1+t+1+n*t+1:1+1+1+n+1)+extra}
 const effort=()=>{const c=chosen();return c.length?cost(c.length,S.mode):cost(3,'rank')+1};
 /* ---------- CHECKS: fixed rules, shown beside the questions ---------- */
 const docList=()=>S.hasDocs==='yes'?S.docs.filter(x=>x.name.trim()||x.type):[];
@@ -376,7 +383,7 @@ const docName=x=>clean(x.name)||DOCS[x.type][0].toLowerCase();
 function checks(){const o=[],m=parse(S.msDate),f=parse(S.finalDate),real=isEng()&&['built','proto'].includes(S.product),use=['built','launch','system'].includes(S.product)||['npo','med'].includes(S.field)&&S.product==='program',lim=Object.keys(LIMITS);
   if(m&&m<today())o.push('The date of '+nextName()+' has passed. Give the next one.');
   if(m&&f&&f<m)o.push('The project finishes on '+nice(S.finalDate)+', before '+nextName()+' on '+nice(S.msDate)+'. One of these dates is wrong.');
-  for(const k of lim)if(S.limits[k]==='f'&&!(S.notes[k]||'').trim())o.push(limName(k)+' is firm, but the limit is not stated. Without it, no solution can be tested against it.');
+  for(const k of lim)if(S.limits[k]==='f'&&!(S.notes[k]||'').trim())o.push(limName(k)+' is firm, but the limit is not stated. '+(S.start==='spec'?'State it here, or make sure your needs specification does. ':'')+'Without it, no solution can be tested against it.');
   if(use&&S.limits.rules==='u')o.push('Approvals are marked "Not sure", but this will be put into use. A missing approval can rule a solution out, so find out early.');
   if(real&&S.limits.site==='u')o.push('The site or location is not settled, and you plan to make something physical. Solutions may not fit it.');
   if(use&&S.limits.upkeep==='u')o.push('It is not clear who will look after this once it is in use.');
@@ -386,7 +393,7 @@ function checks(){const o=[],m=parse(S.msDate),f=parse(S.finalDate),real=isEng()
   for(const x of owns())if(!x.text.trim())o.push('Your criterion "'+clean(x.name)+'" does not say what a good solution would do.');
   const c=chosen();if(c.length&&c.length<2)o.push('Only one criterion is included. One criterion cannot show a trade-off.');
   const n=left();if(n!==null&&n<=5&&effort()>=40)o.push('Scoring this way takes about '+effort()+' decisions, and '+nextName()+' is '+pl(n,'working day')+' away.');
-  const seen={};ideas().forEach((x,i)=>{const w=x.text.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\b(a|an|the)\b/g,'').replace(/\s+/g,' ').trim();if(w in seen)o.push('Ideas '+(seen[w]+1)+' and '+(i+1)+' are the same.');else seen[w]=i});
+  const seen={};ideas().forEach((x,i)=>{const w=plain(x.text);if(w in seen)o.push('Ideas '+(seen[w]+1)+' and '+(i+1)+' are the same.');else seen[w]=i});
   if(S.max>=5&&S.start==='spec'&&S.hasDocs&&!docList().some(x=>x.type==='spec'))o.push('You have a needs specification, but it is not in your list of documents.');
   return o}
 const PII=[[/[^\s@]+@[^\s@]+\.[a-z]{2,}/i,'an email address'],[/\b\d{7,}\b/,'an ID or phone number'],[/\bGPA\b/i,'grades']];
@@ -401,8 +408,8 @@ function facts(){const L=[],add=(a,b)=>{if(b)L.push(a+': '+b)},n=left(),g=S.who=
   add(S.start==='explore'?'Area of interest':'Problem',clean(S.problem)||'not stated yet');add('Who is affected',clean(S.affected));
   if(S.start==='rethink'){add('Current solution (label it U1)',clean(S.current)||'not described yet');add('What changed',S.changed.map(low).join('; '));add('Already spent, built, approved or promised',clean(S.spent)||'nothing stated')}
   if(again())add('What is different this round',clean(S.different)||'nothing stated');
-  L.push('','Boundaries:');for(const k in LIMITS){const v=S.limits[k],t=clean(S.notes[k]||'');L.push('- '+limName(k)+': '+(v==='f'?'FIRM. '+(t||'The limit itself is not stated, so ask'):v==='c'?'flexible'+(t?'. '+t:''):v==='u'?'not sure':'not answered'))}
-  L.push('');add('Product expected',S.product?low(nameOf(products(),S.product)):'not stated');add('How far this round must go',low(nameOf(DEPTHS,S.depth)));add('Who makes the final decision',S.deciders.map(low).join('; '));
+  L.push('','Boundaries:');for(const k in LIMITS){const v=S.limits[k],t=clean(S.notes[k]||'');L.push('- '+limName(k)+': '+(v==='f'?'FIRM. '+(t||(S.start==='spec'?'The limit itself is not stated here. Find it in the needs specification and give the page, or ask':'The limit itself is not stated, so ask')):v==='c'?'flexible'+(t?'. '+t:''):v==='u'?'not sure':'not answered'))}
+  L.push('');add('Product expected',S.product?low(nameOf(products(),S.product)):'not stated');add('How far this round must go',low(nameOf(DEPTHS,S.depth)));add('Who makes the final decision',S.deciders.map(x=>low(x).replace('instructor',boss())).join('; '));
   add('Next decision or deadline',S.msDate?(clean(S.msName).replace(/[.,;]+$/,'')||'unnamed')+', '+S.msDate+(n!==null?' ('+pl(n,'working day')+' after today, weekends excluded)':' (already passed)'):clean(S.msName)?clean(S.msName)+', date not given':'not given');
   add('Project must be finished by',S.finalDate||'not given');add('People',S.size);add('Hours each person can give per week',low(S.hours));add('Skills in the team',S.skills.map(low).join('; '));
   L.push('');const c=chosen();
@@ -452,11 +459,17 @@ Lead the users through these in order, without waiting for commands. Start each 
 ${S.prev.trim()?'':'First ask the users to paste or attach the record of the last round, then stop. When you have it, continue.\n'}In a few lines, say where the last round ended, which solutions it carried forward, and what is different now. Name any earlier result that the change puts in doubt. Ask: is this right, or what should change?
 `);
   else out.push(`${st('Confirm')}
-Read the ${ex?'area of interest':'problem'}, the firm limits, the product and the timing back in five lines or fewer. If project_facts lists gaps or conflicts, name the one or two that matter most.${unlisted?' The users have a needs specification but did not list it as a document. Tell them they can attach it now, or go on without it.':''} Ask: is this right, or what should change?${mine()?'':' Add that they can include a rough idea of their own, in one line, before you offer any. "None yet" is fine.'}
+Read the ${ex?'area of interest':'problem'}, the firm limits, the product and the timing back in five lines or fewer. If project_facts lists gaps or conflicts, name the one or two that matter most.${unlisted?' The users have a needs specification but did not list it as a document. Tell them they can attach it now, or go on without it.':''} Ask: is this right, or what should change?
+Begin this first reply with one line, before the summary: "The choices here are yours to make, and they take some thought. You can stop at any point and come back to this chat."
+`);
+  if(short())out.push(`${st('Your ideas first')}
+The users have given ${mine()?'only one distinct idea':'no ideas'} of their own. They need at least two, because this work is meant to develop their thinking, not replace it. Do not describe, hint at or list any solution of yours until they have two.
+Ask for ${short()===2?'two rough ideas':'one more rough idea'}, one line each. Say that rough is fine, and that they will not be judged. If a document they gave already proposes a solution, name it and offer to count it as one of theirs. To help, give two or three questions that fit this problem, not answers, such as: What is the smallest change that would help? What would you do with twice the money, or half? How do others handle a similar problem?
+If they say they have none, or ask you to do it, do not supply one. Ask one easier question about the problem, and build on their answer in their own words. If two ideas are really the same, say so kindly and ask for a different one. Go on when there are two.
 `);
   out.push(again()?`${st('Widen')}
 Start from the solutions the record carried forward, and keep their labels. Add any new ones from the users. Then add ${N} of your own with new C labels: a hybrid of the strongest parts, if the record suggests one, and one that answers what is different this round.`:`${st('Widen')}
-List the users' solutions first, labeled U1, U2 and so on. Then add ${mine()?N+' of your own':'enough of your own to reach five in total, and never fewer than two'}, labeled C1, C2 and so on.${mine()?' If they add an idea at stage "Confirm", still add at least two, and enough to reach five in total.':''}`);
+List the users' solutions first, labeled U1, U2 and so on. A solution already proposed in a document they gave is also theirs: give it a U label and name the document. Then add ${short()?'enough of your own to reach five in total, and never fewer than two':N+' of your own'}, labeled C1, C2 and so on.${short()?'':' If they add an idea at stage "Confirm", still add at least two, and enough to reach five in total.'}`);
   out.push(`Each of yours must differ from all the others in ${isEng()?'technology, approach, phasing or scale':'approach, form, method or scale'}. A small change to another solution does not count. Fit them to the product expected, the time and the skills in the team.${S.start==='rethink'?' Include one that keeps the current solution and changes as little as possible. When you compare costs and effort, count only what remains to be spent. What is already spent is not a reason to keep a solution, but say what would be lost or must be undone.':' Where it makes sense, make one of them a minimum-change option.'} Show all the solutions together: label, name, and two or three sentences each.
 ${score?'Ask for a first overall score for each solution, 1 to 10, in one line in the order shown, such as "7, 5, 8.5, 6, 4". Half points are allowed. Say this is a first impression.':'Ask which one is their favorite at first sight. Say this is only a first impression, to compare with the result later.'}
 `);
@@ -464,7 +477,7 @@ ${score?'Ask for a first overall score for each solution, 1 to 10, in one line i
 The users began without a goal. Offer three possible goals, one sentence each, that their interest and first impressions point to. Ask them to pick one or write their own. Judge the solutions against that goal from here on. If a solution no longer fits it, say so.
 `);
   out.push(`${st('Screen')}
-${firm?'Show a table with a row for each solution and a column for each FIRM limit: meets, fails or unclear, with a reason of a few words. Say what would settle anything unclear. ':'No firm limits were given. Say so in one line, and point out anything that would stop a solution from working at all. '}If every solution meets every firm limit, or there are none, ask nothing: put this under the heading "Screen" at the top of the first reply of the next stage, and go straight on. Otherwise ask which solutions, if any, to set aside. Keep at least two. Set aside means kept on a list, not deleted.${ex?' If setting one aside would leave the working goal with nothing to compare, or impossible to answer, say so in your next reply, and offer to bring it back or reword the goal.':''}${firm?' If a FIRM limit is too general to test, say in a few words how you read it.':''}
+${firm?'Show a table with a row for each solution and a column for each FIRM limit: meets, fails or unclear, with a reason of a few words. Say what would settle anything unclear. ':'No firm limits were given. Say so in one line, and point out anything that would stop a solution from working at all. '}If every solution meets every firm limit, or there are none, ask nothing: put this under the heading "Screen" at the top of the first reply of the next stage, and go straight on. Otherwise ask which solutions, if any, to set aside, and why, in a few words for each, such as "drop C4: too costly". Keep at least two. Set aside means kept on a list, not deleted.${ex?' If setting one aside would leave the working goal with nothing to compare, or impossible to answer, say so in your next reply, and offer to bring it back or reword the goal.':''}${S.start==='spec'||docs.some(x=>x.type==='spec')?' Also add a column for the main things the needs specification says the project must deliver. A solution that leaves one out is marked "leaves out", with what is missing. Ask whether the client would accept that. If nobody knows, keep the solution and carry the question into the record.':''}${firm?' If a FIRM limit is too general to test, say in a few words how you read it.':''}
 `);
   if(!c.length)out.push(`${st('Choose the criteria')}
 Suggest the three criteria from the list (or all of them, if fewer) that would best separate the solutions that are left, given the problem and boundaries. Put the most important first, with a reason of a few words for each. Ask the users to accept, swap or reorder them.
@@ -476,11 +489,11 @@ a. ${score?'"Recorded:" and the scores they just gave, each with its label. Add 
 b. The criterion, as a heading: "Criterion 1 of ${c.length||3}: " and its name. Under it, its full definition.
 c. "Reminder of the solutions still in play": a table with the label, the name and a one-line description of each. Never put this above the criterion.
 `+(score?`Under YOUR TURN, name the criterion again and ask for one score per solution, 1 to 10, half points allowed, in the order shown, on one line. Check the count and the range. If either is wrong, ask again for that criterion. Do not show averages or the matrix until every criterion is scored. The users may change any score.
-Then show the matrix: Sol | one column for each criterion used, in K order | Initial | Average | Delta${differ()?' | Weighted':''}. Initial is their first score. Average is the plain mean of the criteria, to 1 decimal. Delta is Average minus Initial, signed, to 1 decimal.${differ()?' Weighted is the mean with each criterion counted by its importance rating: multiply each score by the rating, add them up, and divide by the sum of the ratings, to 1 decimal.':''} Remind them that here the highest is the most preferred. Check the arithmetic before you show it. Also give the matrix as a CSV named solutions-matrix.csv.
+Then show the matrix: Sol | one column for each criterion used, in K order | Initial | Average | Delta${differ()?' | Weighted':''}. Initial is their first score. Average is the plain mean of the criteria, to 1 decimal. Delta is Average minus Initial, signed, to 1 decimal.${differ()?' Weighted is the mean with each criterion counted by its importance rating: multiply each score by the rating, add them up, and divide by the sum of the ratings, to 1 decimal.':''} Remind them that here the highest is the most preferred. Check the arithmetic before you show it.${S.way==='copy'?'':' Also give the matrix as a CSV named solutions-matrix.csv.'}
 `:`Under YOUR TURN, name the criterion again and ask them to put the solutions in order, best first.
 - Clicking: if this app lets you show a control that puts all the items in order in one go, use it, with the label and name of each solution. Never use one that needs a separate reply for each position. If you are not certain that it works here, ask them to type.
 - Typing: accept any clear form, such as "U2, C1, U1" or "u2 c1 u1". Ties are fine, such as "U2 = C1, U1". They can add "drop" and a label to set one aside, such as "U2, C1, U1, drop U1". Keep at least two. If a label is missing, ask only for that one. They can also reply "skip" to leave this criterion out and go to the next.
-In the first reply of this stage, also say: "To go faster, reply all at once." If they do, show all the criteria that are left, numbered, each with its definition, then the solutions once, and ask for one line per criterion. That is the only time you may ask for more than one ranking in a reply.
+In the first reply of this stage, also say: "To go faster, reply all at once." If they do, show all the criteria that are left, numbered, each with its definition, then the solutions once, and ask for one line per criterion. That is the only time you may ask for more than one ranking in a reply. If only two solutions are left when this stage starts, add that "all at once" suits two solutions well, because each line only says which one is better.
 If they drop a solution that looks strong on a criterion still to come, say so in one line in your next reply, and say they can bring it back.
 Do not show totals during this stage, because they could sway the next ranking. If the users ask for the totals so far, show them.
 From the third criterion on, end FOR YOU TO READ with this line: "You can reply decide to stop ranking here." If one solution has come first on the two most important criteria, say so and offer the same. If the order is close or they are unsure, offer to include the next most important criterion.
@@ -488,7 +501,7 @@ From the third criterion on, end FOR YOU TO READ with this line: "You can reply 
   out.push(`${st('Decide')}
 ${score?'Show the matrix again.'+(differ()?' Say if the Weighted column gives a different order from the Average.':''):`Start with "Recorded:" and the last order they gave. Then show the results as a table, most preferred first: a row for each solution, a column for each criterion ranked${c.length?', headed with its name and importance rating':''}, and its position on each. Tied solutions share the average of the places they fill, such as 1.5 and 1.5. End with ${differ()?'two columns':'one column'}:
 - Total: the sum of its positions.
-${differ()?'- Weighted total: multiply each position by the importance rating of that criterion, 1 to 5, then add them up.\n':c.length?'(No weighted total: the criteria used all have the same importance rating, so weighting would not change the order. Say so in one line.)\n':'(No weighted total: the users did not rate the importance of the criteria. Say so in one line.)\n'}Directly above the table write: "Lowest total = most preferred." Check the arithmetic. Include only the criteria they ranked. If they skipped a chosen criterion or stopped before it, name it under the table, and say whether ranking it could change which solution has the lowest total. A solution that was set aside gets a row at the bottom, marked "set aside", with its positions but no total. Someone who brings one back must rank it on the criteria it missed first.
+${differ()?'- Weighted total: multiply each position by the importance rating of that criterion, 1 to 5, then add them up.\n':c.length?'(No weighted total: the criteria used all have the same importance rating, so weighting would not change the order. Say so in one line.)\n':'(No weighted total: the users did not rate the importance of the criteria. Say so in one line.)\n'}Directly above the table write: "Lowest total = most preferred." ${differ()?'Work out each weighted total term by term, such as "U1: 5×2 + 4×1 + 3×3 = 23", with a calculator or code if you have one, and show that line for each solution under the table. If a line and the table differ, correct the table. ':'Check the arithmetic. '}Include only the criteria they ranked. If they skipped a criterion listed under "Criteria to use", or stopped before it, name it under the table, and say whether ranking it could change which solution has the lowest total. A solution that was set aside gets a row at the bottom, marked "set aside", with its positions but no total. Someone who brings one back must rank it on the criteria it missed first.
 Under the table, say in one line whether ${differ()?'the two totals agree on the order, and whether ':''}the top solutions are close. Positions show order, not how much better one solution is, so treat a difference of one or two as a near tie. Name the solution with the lowest total in one line, so that nobody overlooks it. They are free to choose another.`}
 Then give, briefly:
 - The main strength and weakness of each remaining solution, tied to a criterion.
@@ -500,25 +513,26 @@ Then give, briefly:
 Present this as input, not as the answer. Ask: which one or two do you want to carry forward, and why, in a few words?
 `);
   out.push(`${st('Record')}
-Repeat their choice and reason in one line. ${score?'If the solution with the highest average is not among their choices':'If the solution with the lowest total is not among their choices'}, say so in one line, without arguing. Then write the ${rec} in the same reply. Do not ask first. If you can make a file here (${ai().doc}), give it as a file. If not, say so in one line and give the text to copy. Say they can ask for the other form.
+Repeat their choice and reason in one line. ${score?'If the solution with the highest average is not among their choices':'If the solution with the lowest total is not among their choices'}, say so in one line, without arguing. Then write the ${rec} in the same reply. Do not ask first. ${S.way==='copy'?'The users chose not to save documents, so write it in the chat. Do not make a file, or a CSV, unless they ask.':`If you can make a file here (${ai().doc}), give it as a file. If not, say so in one line and give the text to copy. Say they can ask for the other form.`}
 
 THE RECORD
 Name: "${iso(today())} Solution Alternatives ${rec}". First line: "Based on the Solution Alternatives Brief of ${iso(today())}. Written with [your product name], and checked by: ____". Write only what the users decided as a decision. Refer to criteria by name, not only by K number. Headings:
 1. Problem and boundaries${nospec?' (say that there was no needs specification)':''}
-2. Solutions: label, description, whose idea (users or assistant), and whether it was carried forward or set aside, with the reason
-3. Criteria used, in order of importance, with the ${score?'full matrix':'table of positions and totals, any criterion skipped, and the line "Lowest total = most preferred"'}
+2. Solutions: label, description, whose idea (users or assistant), and whether it was carried forward or set aside, with the reason in their words, or "no reason given"
+3. Criteria used, in order of importance, with the ${score?'full matrix':'table of positions and totals, any criterion skipped (one rated below the level the users chose was not skipped, so list it as "not used"), and the line "Lowest total = most preferred"'}
 4. First impression and result
 5. Decision and reason. If the best-placed solution in heading 3 was not chosen, say so, with the reason they gave or "no reason given". If a reason they gave conflicts with a boundary, such as a high operating cost with a low budget, say so, and make it the first question under FOR ROUND ${r+1}
 6. Strengths, weaknesses and hardest problems
 7. Assumptions, missing facts${nospec?', and what a needs specification must still settle':''}
-${docs.length?'8. Documents used, with page references\n9':'8'}. FOR ROUND ${r+1}: the solutions to start from, any hybrid to test, the boundaries to revisit, the criteria to add or change, and the questions to answer first
+${docs.length?'8. Documents used, with page references. Leave out this brief and the answers file\n9':'8'}. FOR ROUND ${r+1}: the solutions to start from, any hybrid to test, the boundaries to revisit, the criteria to add or change, and the questions to answer first
 If the users asked for your own ranking or scores, add them as a separate table${score?', with the users\' first scores as Initial, a reason for each score that differs from theirs by 3 points or more, and a CSV named solutions-matrix-assistant.csv':''}.
 
 In the reply with the record, under YOUR TURN, write exactly this and ask nothing else:
 "You are finished for today.
 1. Check the record. Correct anything that is wrong.
-2. Save it with your answers file. Nothing goes back to the web page today.
-3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask for your answers file and this record."
+${S.way==='copy'?`2. There is nothing to save. The record stays in this chat. If you want to keep it or share it, ask me for a document.
+3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask you to paste in this record.`:`2. Save it with your answers file. Nothing goes back to the web page today.
+3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask for your answers file and this record.`}"
 
 IF THEY WANT MORE DETAIL
 The users can add criteria at any time, from the list or in their own words. Keep what they have already ranked or scored. If they ask for the full matrix, say that it means scoring every remaining solution 1 to 10 on every criterion, and how many scores that is. Go ahead if they confirm.
@@ -537,6 +551,7 @@ YOUR TURN is always the last thing in the reply.`);
   return out.join('\n')}
 function docText(docs,st){const many=docs.length>1;return `${st('Documents')}
 The users have ${many?docs.length+' documents':'one document'} for you, listed as D1${many?(docs.length>2?' to D':' and D')+docs.length:''} in project_facts. Offer no solutions until this stage is done.
+Match each document by what it contains, not by its file name. If the content fits the type and the "look for" note, accept it under any name, note the file name you were given in one line, and go on without asking. Ask only if the content does not fit, for example if they attached this brief or their answers file by mistake.
 Check that you can open ${many?'each one':'it'}. If ${many?'any is':'it is'} missing, say which you have, and use YOUR TURN to ask for ${many?'the rest':'it'}. Say they can also reply ${many?'"go without D2"':'"go without it"'}. Then stop. If they go without one, say in one line what you will not be able to judge, and carry on.
 Read ${many?'every document':'the document'} from beginning to end, not only the opening pages. Then reply with this and stop:
 FOR YOU TO READ
@@ -591,7 +606,7 @@ function docRow(x,i){const n=el('input',{id:'docname'+x.id,type:'text',placehold
   const pick=t=>{const own=x.look.trim()&&!Object.values(DOCS).some(d=>d[1]===x.look);x.type=x.type===t?'':t;if(!own)x.look=x.type?DOCS[x.type][1]:'';draw('dt'+t+x.id)};
   return el('div',{class:'doc',role:'group','aria-label':'Document '+(i+1)},el('div',{class:'dochead'},el('strong',{},'Document '+(i+1)),el('button',{type:'button','aria-label':'Remove document '+(i+1),onclick:()=>{S.docs=S.docs.filter(y=>y!==x);draw('adddoc')}},'Remove')),
    el('p',{class:'q',id:'dtq'+x.id},'What kind is it?'),el('div',{class:'chips',role:'group','aria-labelledby':'dtq'+x.id},Object.keys(DOCS).map(t=>el('button',{type:'button',id:'dt'+t+x.id,'aria-pressed':String(x.type===t),onclick:()=>pick(t)},DOCS[t][0]))),
-   el('label',{class:'q',for:n.id},'What do you call it?',el('span',{class:'opt'},' Use the file name, or a general name if that is confidential.')),n,
+   el('label',{class:'q',for:n.id},'What do you call it?',el('span',{class:'opt'},' It does not have to match the file name. Use a general name if it is confidential.')),n,
    el('label',{class:'q',for:k.id},'What should the assistant look for?',el('span',{class:'opt'},x.type?' Change this to suit your question.':' Optional')),k)}
 // Which of the last page's steps are done, so their numbers can turn into check marks
 let did={};const tick=k=>{did[k]=true;if(k==='brief')did.text=brief();if(k!=='open')$('skipmsg')?.replaceChildren();$('do-'+k)?.classList.add('done')};
@@ -599,7 +614,7 @@ const icon=d=>{const v=document.createElementNS('http://www.w3.org/2000/svg','sv
 const info=()=>el('section',{class:'info','aria-label':'Before you start'},
  el('div',{},el('h3',{},'Have these ready, if you can'),el('ul',{},el('li',{},'What the problem is, and who it affects'),el('li',{},'Any limit you cannot change, such as a budget'),el('li',{},'Your next deadline'),el('li',{},'Your needs specification or assignment, if you have one')),el('p',{},'Rough is fine, and so is "not sure". You can skip any question after this page.')),
  el('div',{},el('h3',{},'What happens to your answers'),el('ul',{},el('li',{},'They stay in this browser until you paste them somewhere.'),el('li',{},'Use initials, not names. Describe anything confidential in general words.'),el('li',{},'AI can be wrong. Check its facts, and follow your course or organization\'s AI policy.'))),
- el('div',{},el('h3',{},'Working as a group?'),el('p',{},'Use one laptop, on a shared display if you have one. Everyone writes their own answer before the group talks. Swap who types.'),el('p',{},el('strong',{},'Is someone being harassed or unsafe? '),'Go to your instructor, or to the person responsible for your group, not this tool.')));
+ el('div',{},el('h3',{},'Working as a group?'),el('p',{},'Use one laptop, on a shared display if you have one. Everyone writes their own answer before the group talks. Swap who types.'),el('p',{},el('strong',{},'Is someone being harassed or unsafe? '),'Go to your '+boss()+', or to '+(boss()==='supervisor'?'your board chair or human resources office':'the person responsible for your group')+', not this tool.')));
 const yesNo=(k,on)=>el('div',{class:'chips',role:'group','aria-labelledby':'q-'+k},[['yes','Yes'],['no','No']].map(([v,n])=>el('button',{type:'button',id:k+v,'aria-pressed':String(S[k]===v),onclick:()=>{S[k]=S[k]===v?'':v;if(S[k]==='yes')on?.();draw(k+v)}},n)));
 function newIdea(){const id=S.nid++;S.ideas.push({id,text:''});return id}
 function ideaRow(x,i){const n=el('input',{id:'idea'+x.id,type:'text','aria-label':'Idea '+(i+1),placeholder:i?'':'For example: '+fld().idea,oninput:e=>{x.text=e.target.value;upd()},onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();draw('idea'+newIdea())}}});n.value=x.text;
@@ -616,8 +631,17 @@ const picks=()=>{const done=rated()&&apply()>0,N=apply(),n=all().filter(i=>!rate
    el('h3',{class:'part'},'How do you want to compare the solutions?'),
    el('div',{class:'ways',role:'group','aria-label':'How do you want to compare the solutions?'},[['rank','Rank them (suggested)','Put the solutions in order, one criterion at a time. Set weak ones aside as you go. You get a total for each, and the lowest is best.'],['score','Score them 1 to 10','Score every solution on every criterion. You get a matrix with averages, and the highest is best.']].map(([v,a,t])=>el('button',{type:'button',id:'m'+v,'aria-pressed':String(S.mode===v),onclick:()=>{S.mode=v;draw('m'+v)}},el('b',{},a),el('span',{},t+' About '+cost(c.length,v)+' decisions.')))),
    S.mode==='score'&&el('p',{class:'warn'},el('strong',{},'This takes noticeably more effort: '),'up to '+c.length*total()+' scores for '+total()+' solutions, plus a first score for each. Choose it if your course or client asks for the matrix, or if the decision is hard to reverse.'+(c.length<N?' The full matrix uses every criterion.':''))]].flat(9).filter(Boolean)};
+// Said once at the start, before any question, so that the effort is no surprise
+const think=()=>el('div',{class:'intro'},
+ el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? See it at work'),
+  el('p',{},'Three problems we took from start to finish, with what worked and what didn\'t:'),
+  el('ul',{},[['grants','A tool to adapt grant materials','nonprofit'],['parking','A better parking area beside a sports venue','senior design'],['microplastics','Microplastics in sewage treatment','course project']].map(([h,t,k])=>el('li',{},el('a',{href:'use-cases.html#'+h},t),', '+k))),
+  el('a',{class:'btn go',href:'use-cases.html'},'See the examples and other uses')),
+ el('section',{class:'think','aria-labelledby':'thinkh'},el('h2',{id:'thinkh'},'This tool will ask you to think'),
+  el('p',{},'It helps you weigh solutions, but it does not choose one for you. Expect about 10 minutes on this page, then usually 8 to 15 decisions in your AI chat. They take thought because they matter: they are what lets you explain and defend your choice.'),
+  el('p',{},'Set aside about an hour when you are fresh. You can stop partway through the chat and come back to it.')));
 const views=[
- ()=>[el('h2',{},'Where are you starting from?'),el('p',{class:'hint'},'Pick the closest one. You can change it at any time and keep your answers.'),
+ ()=>[think(),el('h2',{},'Where are you starting from?'),el('p',{class:'hint'},'Pick the closest one. You can change it at any time and keep your answers.'),
   el('div',{class:'topics',role:'group','aria-label':'Where are you starting from?'},Object.keys(STARTS).map(k=>el('button',{type:'button',id:'t-'+k,'aria-pressed':String(S.start===k),onclick:()=>{S.start=k;draw('t-'+k);$('more').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}},icon(STARTS[k].i),el('b',{},STARTS[k].t),el('span',{},STARTS[k].d)))),
   S.start&&el('div',{class:'more',id:'more'},[
    again()&&S.round<2&&el('div',{class:'warn'},el('p',{},el('strong',{},'Open the answers file you saved last time. '),'Its name ends in "Solution Alternatives answers.json". You will only change what is different.'),el('label',{for:'openf2',class:'hint'},'Choose the file'),opener('openf2',true),el('span',{class:'status',id:'openmsg2',role:'status'}),el('p',{class:'hint',style:'margin:8px 0 0'},'No file? Carry on below. The next step asks for your record.')),
@@ -646,7 +670,7 @@ const views=[
  ()=>[el('h2',{},'What should this work produce?'),
   chips('product','What will you have at the end of the project?',products()),
   chips('depth','How far must this round go?',DEPTHS),
-  chips('deciders','Who makes the final decision?',DECIDERS,{opt:'Pick any that fit.'}),
+  chips('deciders','Who makes the final decision?',DECIDERS.map(x=>[x,x.replace('instructor',boss())]),{opt:'Pick any that fit.'}),
   el('p',{class:'hint',style:'margin-top:16px'},'This keeps the solutions at the right level. A study needs a different answer from something you will put into use.')],
  ()=>[el('h2',{},'Your time and your team'),
   field('msName','What is your next decision or deadline?','',{ph:'For example: concept review'}),
@@ -667,13 +691,14 @@ const views=[
   el('div',{class:'chips',style:'margin-top:8px'},S.own.length<OWN&&el('button',{type:'button',id:'addown',onclick:()=>{const id=S.nid++;S.own.push({id,name:'',text:'',rate:0});draw('own'+id)}},S.own.length?'Add another of your own':'Add your own criterion')),
   S.own.length>0&&el('p',{class:'hint'},'Give it a short name, and say what a good solution does so you can tell whether it is met. Then rate it like the others.'),
   el('div',{id:'pick'},picks())].flat(9)},
- ()=>{if(!S.ideas.length&&!S.noIdeas)newIdea();if(S.start==='spec'&&!S.hasDocs&&!S.docs.length){S.hasDocs='yes';newDoc('spec')}
+ ()=>{while(!again()&&S.ideas.length<(S.start==='rethink'&&S.current.trim()?1:2)||!S.ideas.length)newIdea();if(S.start==='spec'&&!S.hasDocs&&!S.docs.length){S.hasDocs='yes';newDoc('spec')}
   return[el('h2',{},'Your ideas, and any documents'),
   S.who==='group'&&el('p',{class:'warn'},'Each of you: write one or two ideas without talking. Then read them all out before you discuss any.'),
-  el('p',{class:'q'},again()?'Any new ideas for this round?':S.start==='rethink'?'Have you thought of any other solutions?':'What solutions have you thought of so far?'),
-  el('p',{class:'hint'},(again()?'The record already holds the earlier ones, so list only new ideas. ':'')+'One line each. They don\'t have to be good. It helps to write yours before you see what the assistant suggests.'),
-  !S.noIdeas&&el('div',{id:'ideas'},S.ideas.map(ideaRow)),
-  el('div',{class:'chips',style:'margin-top:8px'},!S.noIdeas&&el('button',{type:'button',id:'addidea',onclick:()=>draw('idea'+newIdea())},'Add another idea'),el('button',{type:'button',id:'noideas','aria-pressed':String(S.noIdeas),onclick:()=>{S.noIdeas=!S.noIdeas;draw('noideas')}},'None yet')),
+  el('p',{class:'q'},again()?'Any new ideas for this round?':S.start==='rethink'?'What else could you do? Write at least one more idea.':'What could you do? Write at least two different ideas.'),
+  el('p',{class:'hint'},(again()?'The record already holds the earlier ones, so list only new ideas. ':'')+'One line each. Rough is fine.'+(again()?'':' Your assistant adds its own only after it has yours, so that the thinking starts with you.')),
+  el('div',{id:'ideas'},S.ideas.map(ideaRow)),
+  el('div',{class:'chips',style:'margin-top:8px'},el('button',{type:'button',id:'addidea',onclick:()=>draw('idea'+newIdea())},'Add another idea')),
+  !again()&&el('details',{},el('summary',{},'Stuck? Try these questions'),el('ul',{},['What is the smallest change that would help?','What would you do with twice the money? With half?','How do others handle a problem like this?','What if you did it in stages, or somewhere else?','What would the people affected ask for?'].map(q=>el('li',{},q)))),
   el('p',{class:'hint'},'The assistant will add at least two of its own'+(again()?'.':', and enough to reach five in total.')),
   el('h3',{class:'part'},'Documents'),
   el('p',{class:'q',id:'q-hasDocs'},'Do you have documents that would help?'),
@@ -695,17 +720,19 @@ const views=[
   chips('ai','Which one will you use?',aiChoices()),
   gaps.length>0&&el('p',{class:'warn'},'You can continue. The solutions will fit better with: ',gaps.map(([x,s],i)=>[i?', ':'',el('button',{type:'button',class:'link',onclick:()=>go(s)},x)]).flat(),'.'),
   ck.length>0&&el('p',{class:'warn'},'You can continue. The brief also tells the assistant about '+pl(ck.length,'gap or conflict').replace('gap or conflicts','gaps or conflicts')+' in your answers. They are listed under "What your answers show". Fix any that are simple mistakes.'),
-  el('p',{class:'q',id:'q-way'},'How do you want to give '+A.n+' the brief?',el('span',{class:'opt'},' Both ways work the same once it starts.')),
-  el('div',{class:'ways',role:'group','aria-labelledby':'q-way'},[['copy','Copy and paste','The quickest way. You paste the whole brief into the chat.'],['word','Word document','You attach the brief as a file and paste a short note telling '+A.n+' to follow it. You also keep a dated record.']].map(([v,n,t])=>el('button',{type:'button',id:'way'+v,'aria-pressed':String(S.way===v),onclick:()=>{if(S.way!==v){S.way=v;did.brief=did.asked=false}draw('way'+v)}},el('b',{},n),el('span',{},t)))),
-  el('p',{class:'q',id:'q-do'},'Now do these four steps, in order'),
+  el('p',{class:'q',id:'q-way'},'Do you want to save documents that show your process?'),
+  el('p',{class:'hint'},'They are worth a few extra minutes. They show what you considered, what you chose and why, which helps when '+(boss()==='supervisor'?'your supervisor, a board or a funder':'your instructor or a client')+' asks. They also let you start another round without answering everything again.'),
+  el('div',{class:'ways',role:'group','aria-labelledby':'q-way'},[['word','Yes, save documents (suggested)','You save your answers and your brief now, and the record of your decision at the end.'],['copy','No, just start','One copy and one paste. It holds your answers and the instructions for '+A.n+'. The result stays in your chat.']].map(([v,n,t])=>el('button',{type:'button',id:'way'+v,'aria-pressed':String(S.way===v),onclick:()=>{if(S.way!==v){S.way=v;did.brief=did.asked=false}draw('way'+v)}},el('b',{},n),el('span',{},t)))),
+  ...!S.way?[]:[
+  el('p',{class:'q',id:'q-do'},'Now do these '+(word?'four':'three')+' steps, in order'),
   el('ol',{class:'do','aria-labelledby':'q-do'},
-   el('li',{id:'do-save',class:did.save&&'done'},el('p',{},el('strong',{},'Save your answers.'),' You need this small file for another round. The page forgets your answers when you close it.'),el('button',{type:'button',onclick:()=>{save();tick('save')}},'Save my answers'),el('span',{class:'status',id:'savemsg',role:'status'})),
-   el('li',{id:'do-brief',class:did.brief&&'done'},el('p',{},el('strong',{},word?'Save your brief as a Word document.':'Copy your brief.'),word?' It goes to your downloads folder.':' You will paste it into '+A.n+' in step 4.'),
+   word&&el('li',{id:'do-save',class:did.save&&'done'},el('p',{},el('strong',{},'Save your answers.'),' You need this small file for another round. The page forgets your answers when you close it.'),el('button',{type:'button',onclick:()=>{save();tick('save')}},'Save my answers'),el('span',{class:'status',id:'savemsg',role:'status'})),
+   el('li',{id:'do-brief',class:did.brief&&'done'},el('p',{},el('strong',{},word?'Save your brief as a Word document.':'Copy your brief.'),word?' It goes to your downloads folder.':' It holds your answers and the instructions, so this is the only thing you copy.'),
     el('div',{class:'chips'},word?el('button',{type:'button',class:'go',id:'savebrief',onclick:()=>{saveBrief(box.value);tick('brief')}},'Save the brief'):copyBtn('Copy the brief',()=>{tick('brief');return box.value},box,'go')),el('span',{class:'status',id:'briefmsg',role:'status'}),
     el('details',{},el('summary',{},'Read or edit it first'),el('p',{class:'hint'},'Changes you make here are lost if you go back a step.'),box)),
-   el('li',{id:'do-open',class:did.open&&'done'},el('p',{},el('strong',{},'Open '+A.n),' and start a new chat. '+A.tip),A.u&&el('a',{class:'btn go',href:A.u,target:'_blank',rel:'noopener noreferrer',onclick:e=>{const m=$('skipmsg'),up=el('button',{type:'button',class:'link',onclick:()=>{$('do-save').scrollIntoView({block:'start'})}},'Show steps 1 and 2');
-     if(!did.brief&&!did.asked){e.preventDefault();did.asked=true;m.replaceChildren('You have not '+(word?'saved':'copied')+' your brief yet. Do that in step 2 first, or choose Open '+A.n+' again to go anyway. ',up);return}
-     tick('open');m.replaceChildren(...(did.save?[]:['Your answers are not saved yet. Step 1 lets you start another round later. ',up]))}},'Open '+A.n),el('p',{class:'status',id:'skipmsg',role:'status'})),
+   el('li',{id:'do-open',class:did.open&&'done'},el('p',{},el('strong',{},'Open '+A.n),' and start a new chat. '+A.tip),A.u&&el('a',{class:'btn go',href:A.u,target:'_blank',rel:'noopener noreferrer',onclick:e=>{const m=$('skipmsg'),up=el('button',{type:'button',class:'link',onclick:()=>{$(word?'do-save':'do-brief').scrollIntoView({block:'start'})}},word?'Show steps 1 and 2':'Show step 1');
+     if(!did.brief&&!did.asked){e.preventDefault();did.asked=true;m.replaceChildren('You have not '+(word?'saved':'copied')+' your brief yet. Do that in step '+(word?2:1)+' first, or choose Open '+A.n+' again to go anyway. ',up);return}
+     tick('open');m.replaceChildren(...(did.save||!word?[]:['Your answers are not saved yet. Step 1 lets you start another round later. ',up]))}},'Open '+A.n),el('p',{class:'status',id:'skipmsg',role:'status'})),
    el('li',{},el('p',{},el('strong',{},'Give '+A.n+' the brief, in one message.')),
     el('ol',{class:'sub'},
      word?el('li',{},'Attach "'+briefName()+'" from your downloads folder'+(files.length?', and '+(files.length>1?'these documents':'this document')+':':'. '+A.att),yours()):el('li',{},'Paste the brief into the message box. Use Ctrl+V, or Command+V on a Mac.'+(files.length?' Do not send it yet.':'')),
@@ -713,20 +740,22 @@ const views=[
      el('li',{},'Send it. '+A.n[0].toUpperCase()+A.n.slice(1)+' then follows the brief. You don\'t need to explain anything else.')))),
   el('h2',{style:'margin-top:34px'},'Then stay in '+A.n),
   el('p',{},'Every reply should have two parts. ',el('strong',{},'For you to read'),' is information to consider. ',el('strong',{},'Your turn'),' asks for one decision. If you lose track, send: "What do you need from me now?"'),
-  el('p',{},'Expect about '+(effort()+(docs.length?1:0))+' decisions:'),
+  el('p',{},'Expect about '+(effort()+(docs.length?1:0))+' decisions. Take your time with them. They are the reasons behind your choice:'),
   el('ul',{},docs.length>0&&el('li',{},'It shows what it found in your '+(docs.length>1?'documents':'document')+', with page numbers. ',el('strong',{},'Check a few against the '+(docs.length>1?'documents themselves':'document itself')),' before you say they are correct.'),
+   short()>0&&el('li',{},'It asks for '+(short()===2?'two rough ideas':'one more idea')+' of yours before it offers any.'),
    el('li',{},'It adds solutions of its own to yours. You name '+(score?'a first score for each.':'a first favorite.')),
    S.start==='explore'&&el('li',{},'It helps you state a working goal, now that you have seen what is possible.'),
    el('li',{},'It shows which solutions meet your firm limits. You set aside any that don\'t.'),
    el('li',{},score?'You score the rest on one criterion at a time, and it builds the matrix.':'You rank the rest on one criterion at a time, most important first, by typing a line such as "U2, C1, U1", or by clicking if your assistant offers it. To go faster, reply "all at once".'),
    el('li',{},'It shows the result'+(score?'':' with a total for each solution (lowest is best)')+', and names any solution that deserves another look. You choose one or two to carry forward.'),
-   el('li',{},'It writes your '+rec+'. '+A.out)),
-  el('h2',{style:'margin-top:34px'},'The files you end up with'),
+   el('li',{},word?'It writes your '+rec+'. '+A.out:'It writes up your decision and the reasons in the chat. If you want to keep that, ask for it as a document.')),
+  word&&[el('h2',{style:'margin-top:34px'},'The files you end up with'),
   el('div',{class:'scroll'},el('table',{class:'swap two'},el('thead',{},el('tr',{},['File','What it is for','Today','For another round'].map(x=>el('th',{scope:'col'},x)))),el('tbody',{},
    [['Answers file','Fills in your answers next time. Only this page reads it.','Save it on your computer (step 1 above)','Choose "We\'re starting another round" on the first page, and open it there'],
-    ['Brief','Shows what you told the assistant',word?'Save it with your records (step 2 above)':'Optional: to keep a record, choose "Word document" above and save it','Leave it. You will make a new one.'],
-    [rec,'Shows the solutions, how you compared them, and what you decided and why. Use it as your summary for an instructor or client.','Check it, then save it with your answers file','Paste it in when this page asks'],
-    score&&['Matrix (CSV)','Holds your scores, averages and differences','Open it in Excel or Google Sheets to check it','Leave it. The record holds the same numbers.']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x))))))),
+    ['Brief','Shows what you told the assistant','Save it with your records (step 2 above)','Leave it. You will make a new one.'],
+    [rec,'Shows the solutions, how you compared them, and what you decided and why. Use it as your summary for '+(boss()==='supervisor'?'a supervisor, board':'an instructor')+' or client.','Check it, then save it with your answers file','Paste it in when this page asks'],
+    score&&['Matrix (CSV)','Holds your scores, averages and differences','Open it in Excel or Google Sheets to check it','Leave it. The record holds the same numbers.']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x)))))))],
+  !word&&el('p',{},el('strong',{},'Changed your mind? '),'Choose "Yes, save documents" above before you close this page. It forgets your answers when you close it.'),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),' Come back if something changes, or if the record suggests another round.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
@@ -734,8 +763,7 @@ const views=[
     ['Too much alike','Ask for a solution that is really different.','Two of these solutions are too much alike. Replace one of yours with one that uses a different approach, method or scale.'],
     ['Something is wrong','It asks what to correct, then redoes that part.','Something above is wrong. Ask me which fact, limit or solution, then redo only the parts it affects.'],
     ['Bring one back','Return a solution you set aside.','I want to bring back a solution we set aside. Ask me which one, then ask only for the rankings or scores it still needs.'],
-    ['Show me your view','See its ranking beside yours. Yours stays the same.','Now that ours is complete, show your own '+(score?'scores':'ranking')+' in a separate table, with a reason of a few words for each large difference. Do not change ours.']].map(([a,d,t])=>el('li',{},copyBtn(a,()=>t),el('span',{},d))))),
-  el('div',{class:'nav'},el('button',{type:'button',onclick:reset},'Start over'),el('span',{class:'status',id:'resetmsg',role:'status'}))]}
+    ['Show me your view','See its ranking beside yours. Yours stays the same.','Now that ours is complete, show your own '+(score?'scores':'ranking')+' in a separate table, with a reason of a few words for each large difference. Do not change ours.']].map(([a,d,t])=>el('li',{},copyBtn(a,()=>t),el('span',{},d)))))]].flat(9)}
 ];
 
 function copyBtn(label,get,box,cls,aria){const st=el('span',{class:'status',role:'status'}),b=el('button',{type:'button',class:cls,'aria-label':aria,onclick:async()=>{const v=get();let ok=false;
@@ -768,7 +796,7 @@ function save(){const n=download(new Blob([JSON.stringify({app:'Solution Alterna
 let armed=false;function reset(){if(!armed){armed=true;$('resetmsg').textContent='This clears every answer. Choose Start over again to confirm.';return}armed=false;did={};S=fresh();draw();$('main').focus()}
 // Opening a file either picks up where the user left off, or begins the next round from its answers
 function openFile(e,next){const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);if(!valid(o.answers)||!String(o.app).startsWith('Solution Alternatives Partner')||!Object.hasOwn(STARTS,o.answers.start))throw 0;const s=restore(o.answers);did={};
-  if(next){const was=[s.start==='rethink'&&s.current.trim(),...s.ideas.map(x=>x.text.trim())].filter(Boolean).join('; ');Object.assign(s,{round:(s.start==='round2'?Math.max(2,s.round):1)+1,start:'round2',prev:'',different:'',oldIdeas:was,ideas:[],noIdeas:false,step:1,max:LAST})}
+  if(next){const was=[s.start==='rethink'&&s.current.trim(),...s.ideas.map(x=>x.text.trim())].filter(Boolean).join('; ');Object.assign(s,{round:(s.start==='round2'?Math.max(2,s.round):1)+1,start:'round2',prev:'',different:'',oldIdeas:was,ideas:[],few:false,step:1,max:LAST})}
   S=s;draw();window.scrollTo(0,0);$('main').focus({preventScroll:true})}).catch(()=>{$(next?'openmsg2':'openmsg').textContent="That file isn't a saved Solution Alternatives Partner file."})}
 function side(){const n=left(),ck=checks(),box=$('side'),show=S.step>0;box.hidden=!show;$('grid').classList.toggle('one',!show);if(!show)return;
   const k=[el('h2',{},'What your answers show')],c=chosen(),firm=Object.keys(LIMITS).filter(x=>S.limits[x]==='f'),id=ideas();
@@ -783,10 +811,12 @@ function side(){const n=left(),ck=checks(),box=$('side'),show=S.step>0;box.hidde
   const dl=docList();if(dl.length)k.push(el('h3',{},pl(dl.length,'document')+' to attach'),el('ul',{},dl.map(x=>el('li',{},docName(x)))));
   box.replaceChildren(...k)}
 function ready(){return S.step!==0||(S.start&&(S.start!=='other'||S.question.trim())&&S.field&&S.kind&&S.who&&S.conf)}
-function go(i){if(i>S.step&&!ready()){$('need').textContent=!S.start?'Pick where you are starting from first.':S.start==='other'&&!S.question.trim()?'Type what you need first.':!S.field?'Choose what type of project this is.':!S.kind?'Choose what describes your project.':!S.who?'Choose who is answering.':'Say whether anything confidential is involved.';return}S.step=i;if(i<LAST)did={};S.max=Math.max(S.max,i);draw();window.scrollTo(0,0);$('main').focus({preventScroll:true})}
+function go(i){if(i>S.step&&!ready()){$('need').textContent=!S.start?'Pick where you are starting from first.':S.start==='other'&&!S.question.trim()?'Type what you need first.':!S.field?'Choose what type of project this is.':!S.kind?'Choose what describes your project.':!S.who?'Choose who is answering.':'Say whether anything confidential is involved.';return}
+  if(S.step===5&&i===6&&short()&&!S.few){$('need').replaceChildren(short()===2?'Write two different ideas of your own first. Rough is fine. ':'Write one more idea of your own, different from the first. Rough is fine. ',el('button',{type:'button',class:'link',id:'anyway',onclick:()=>{S.few=true;go(6)}},'I can\'t yet. My assistant can ask me.'));(S.ideas.find(x=>!x.text.trim())?$('idea'+S.ideas.find(x=>!x.text.trim()).id):$('addidea'))?.focus();return}
+  S.step=i;if(i<LAST)did={};S.max=Math.max(S.max,i);draw();window.scrollTo(0,0);$('main').focus({preventScroll:true})}
 function draw(focus){armed=false;syncs=[];const pre=preset();if(pre&&!S.kind&&!S.step)S.kind=pre.kind;$('forwhom').hidden=!pre;$('forwhom').textContent=pre?pre.label:'';$('top').classList.toggle('home',S.step===0);$('steps').hidden=S.step===0&&!S.start;
   $('steps').replaceChildren(...STEPS.map((s,i)=>el('li',{},el('button',{type:'button','aria-current':S.step===i?'step':null,disabled:i>S.max,onclick:()=>go(i)},(i+1)+'. '+s))));
-  const nav=el('div',{class:'nav'},S.step>0&&el('button',{type:'button',onclick:()=>go(S.step-1)},'Back'),S.step<LAST&&(S.step>0||S.start)&&el('button',{type:'button',class:'go',onclick:()=>go(S.step+1)},S.step===LAST-1?'Make my brief':'Next'),el('span',{class:'status',id:'need',role:'status'}));
+  const nav=el('div',{class:'nav'},S.step>0&&el('button',{type:'button',onclick:()=>go(S.step-1)},'Back'),S.step<LAST&&(S.step>0||S.start)&&el('button',{type:'button',class:'go',onclick:()=>go(S.step+1)},S.step===LAST-1?'Make my brief':'Next'),el('span',{class:'status',id:'need',role:'status'}),S.start&&el('span',{class:'over'},el('button',{type:'button',class:'link',id:'over',onclick:reset},'Start over'),el('span',{class:'status',id:'resetmsg',role:'status'})));
   const load=S.step===0&&el('details',{style:'margin-top:16px'},el('summary',{},'Not finished last time? Open your saved answers'),el('label',{for:'openf',class:'hint'},'Choose the file whose name ends in "Solution Alternatives answers.json". You carry on where you stopped.'),opener('openf',false),el('span',{class:'status',id:'openmsg',role:'status'}));
   $('main').replaceChildren(...[views[S.step](),el('p',{class:'warn',id:'pii',role:'status'},piiText()),load,S.step===0&&info(),nav].flat(9).filter(Boolean));keep();side();
   if(focus&&$(focus))$(focus).focus({preventScroll:true})}
