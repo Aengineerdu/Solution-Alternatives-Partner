@@ -155,7 +155,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'SA02b',date:'2026-12-29'};
+const VERSION={name:'SA02c',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -566,8 +566,13 @@ In the reply with the record, under YOUR TURN, write exactly this and ask nothin
 ${S.way==='copy'?`2. There is nothing to save. The record stays in this chat. If you want to keep it or share it, ask me for a document.
 3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask you to paste in this record.${NEXT()}`:`2. Save it with your answers file. Nothing goes back to the web page today.
 3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask for your answers file and this record.${NEXT()}`}
-Optional: how did the Solution Alternatives Partner work for you? Give feedback in about a minute: aengineerdu.github.io/AI-Partners-Home/feedback/sa"
-Show the line that starts with "Optional: how did" once in this chat, exactly as written. Never ask for ratings here, and never fill in the feedback form for the users.
+
+---
+### How did the Solution Alternatives Partner work for you?
+**Please tell us. It takes about a minute, and you don't need to sign in:**
+
+**aengineerdu.github.io/AI-Partners-Home/feedback/sa**"
+The last part of that text, from the horizontal line to the address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Do not put it in the record. Never ask for ratings here, and never fill in the feedback form for the users.
 ${useful()?TEST:''}
 
 IF THEY WANT MORE DETAIL

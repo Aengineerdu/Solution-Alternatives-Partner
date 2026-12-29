@@ -1,4 +1,4 @@
-# Solution Alternatives Partner SA02b
+# Solution Alternatives Partner SA02c
 
 Last updated: 2026-12-29
 
@@ -13,6 +13,8 @@ Direct links open the page already set for one audience: add `#student`, `#nonpr
 Engineering criteria are in `CRIT` (from Knowledge Reference v02). Every other field takes ten from `LIB`, listed or reworded in `SETS`. Users can mark any of the ten n/a, which leaves it out, and add up to five of their own. Word every criterion so that more is better. `FIELDS` holds the disciplines, products and examples for each field. The number of decisions shown to users comes from `cost()`. If you change the stages in `brief()`, change `cost()` to match.
 
 New in SA02: a stage that checks each solution against what could go wrong, before ranking. It uses the list in a needs specification, or asks users for the three worst problems first. `SPECREAD` says what is carried over from a needs specification, and `TEST` holds the test checklist.
+
+**SA02c (2026-12-29)**: the feedback request in the AI chat now stands apart at the end of the final reply, with a heading and bold text.
 
 **SA02b (2026-12-29)**: feedback links in the footer and the last step, a line in the brief so that the AI chat shows the link with the final result, and an email address for problems. The links open short pages on AI Partners Home, which lead to one Google Form.
 
