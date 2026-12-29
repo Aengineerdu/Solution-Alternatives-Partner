@@ -139,7 +139,7 @@ footer li{overflow-wrap:anywhere}
 <aside id="side" aria-label="What your answers show so far"></aside>
 </div>
 <footer><div class="w">
-<p><strong>Your answers stay in this browser.</strong> There is no sign-in, and no AI runs on this page: it follows fixed rules. Nothing you type is sent anywhere. This tab remembers your answers if you refresh, and forgets them when you close it. GitHub, which hosts the page, can see that a browser loaded it. Once you give the brief to an AI assistant, that assistant's terms apply.</p>
+<p><strong>Your answers stay in this browser.</strong> There is no sign-in, and no AI runs on this page: it follows fixed rules. Nothing you type is sent anywhere. The feedback form is separate: it is a Google Form, and it sends Jim Mitchell what you enter there. This tab remembers your answers if you refresh, and forgets them when you close it. GitHub, which hosts the page, can see that a browser loaded it. Once you give the brief to an AI assistant, that assistant's terms apply.</p>
 <p><strong>If someone is being harassed, threatened or is unsafe,</strong> don't use this tool. Students: talk to your instructor or your university's support services. Staff and volunteers: talk to the person responsible for your group, or your board chair. If anyone is in danger, call your local emergency number. In the US, you can call or text 988 at any time.</p>
 <details><summary>For instructors, supervisors and project leaders</summary>
 <p>To try the page, choose <button type="button" class="link" id="example">Load the example project</button>. It is fictional, and its answers have six planted flaws: a finish date before the next decision, a firm budget with no amount, a cost criterion rated low although the budget is firm, approvals not settled for a built project, the same idea entered twice, and a needs specification that is mentioned but not listed as a document.</p>
@@ -148,13 +148,14 @@ footer li{overflow-wrap:anywhere}
 <p>If your course requires the ten-criteria matrix, ask users to choose the engineering type and add no criteria of their own, then choose "All ten" and "Score 1 to 10" in step 5. The assistant then writes the matrix with Average and Delta, and a CSV file.</p>
 <p>Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
 <details><summary>Sources</summary><p>The ten criteria, the matrix and the rules for users' choices come from the instructions (v03) and knowledge reference (v02) of the earlier chat version, called Solutions Alternatives Partner (November 15, 2026). This version adds the importance ratings and the step-by-step narrowing. Engineering projects use the ten criteria from the knowledge reference, two of them reworded so that more is always better. Each other type of project uses ten chosen from a larger list written for this page. Those lists are drafts. The check of what could go wrong, and the test checklist, come from the Needs Specification Partner (December 27, 2026).</p></details>
+<p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/sa/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
 <p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'SA02a',date:'2026-12-27'};
+const VERSION={name:'SA02b',date:'2026-12-29'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -564,7 +565,9 @@ In the reply with the record, under YOUR TURN, write exactly this and ask nothin
 1. Check the record. Correct anything that is wrong.
 ${S.way==='copy'?`2. There is nothing to save. The record stays in this chat. If you want to keep it or share it, ask me for a document.
 3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask you to paste in this record.${NEXT()}`:`2. Save it with your answers file. Nothing goes back to the web page today.
-3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask for your answers file and this record.${NEXT()}`}"
+3. For another round, open the Solution Alternatives Partner page and choose We're starting another round. It will ask for your answers file and this record.${NEXT()}`}
+Optional: how did the Solution Alternatives Partner work for you? Give feedback in about a minute: aengineerdu.github.io/AI-Partners-Home/feedback/sa"
+Show the line that starts with "Optional: how did" once in this chat, exactly as written. Never ask for ratings here, and never fill in the feedback form for the users.
 ${useful()?TEST:''}
 
 IF THEY WANT MORE DETAIL
@@ -817,6 +820,7 @@ const views=[
     score&&['Matrix (CSV)','Holds your scores, averages and differences','Open it in Excel or Google Sheets to check it','Leave it. The record holds the same numbers.']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x)))))))],
   !word&&el('p',{},el('strong',{},'Changed your mind? '),'Choose "Yes, save documents" above before you close this page. It forgets your answers when you close it.'),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),' Come back if something changes, or if the record suggests another round.'),
+  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/feedback/sa/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
   el('ul',{class:'get'},[['Explain a solution','Get a clearer picture before you judge it.','Explain the solution I name next in plain words: how it works, where something like it is used, and what could go wrong. Do not rank it. The solution is: '],
