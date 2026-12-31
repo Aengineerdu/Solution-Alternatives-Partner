@@ -149,13 +149,13 @@ footer li{overflow-wrap:anywhere}
 <p>Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
 <details><summary>Sources</summary><p>The ten criteria, the matrix and the rules for users' choices come from the instructions (v03) and knowledge reference (v02) of the earlier chat version, called Solutions Alternatives Partner (November 15, 2026). This version adds the importance ratings and the step-by-step narrowing. Engineering projects use the ten criteria from the knowledge reference, two of them reworded so that more is always better. Each other type of project uses ten chosen from a larger list written for this page. Those lists are drafts. The check of what could go wrong, and the test checklist, come from the Needs Specification Partner (December 27, 2026).</p></details>
 <p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/sa/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
-<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
+<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'SA02d',date:'2026-12-29'};
+const VERSION={name:'SA02e',date:'2026-12-31'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -701,7 +701,8 @@ const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? See it at work'),
   el('p',{},'Three problems we took from start to finish, with what worked and what didn\'t:'),
   el('ul',{},[['grants','A tool to adapt grant materials','nonprofit'],['parking','A better parking area beside a sports venue','senior design'],['microplastics','Microplastics in sewage treatment','course project']].map(([h,t,k])=>el('li',{},el('a',{href:'use-cases.html#'+h},t),', '+k))),
-  el('a',{class:'btn go',href:'use-cases.html'},'See the examples and other uses')),
+  el('a',{class:'btn go',href:'use-cases.html'},'See the examples and other uses'),
+  el('p',{style:'margin:10px 0 0'},el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Read the guide to the AI Partners'),', a website drawn from a Gemini Notebook')),
  el('section',{class:'think','aria-labelledby':'thinkh'},el('h2',{id:'thinkh'},'This tool will ask you to think'),
   el('p',{},'It helps you weigh solutions, but it does not choose one for you. Expect about 10 minutes on this page, then usually 9 to 17 decisions in your AI chat. They take thought because they matter: they are what lets you explain and defend your choice.'),
   el('p',{},'Set aside about an hour when you are fresh. You can stop partway through the chat and come back to it.')));
