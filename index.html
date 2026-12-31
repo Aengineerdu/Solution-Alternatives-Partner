@@ -104,6 +104,7 @@ footer li{overflow-wrap:anywhere}
 .idea{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-bottom:8px}.idea button{padding:0}
 @media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr);gap:24px}aside{position:static;max-height:none}.task{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:30px 0}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.info{grid-template-columns:minmax(0,1fr);gap:18px}}
+.intro .read:last-child{margin-top:14px}.read{display:flex;gap:12px;align-items:center;line-height:1.3;margin:12px 0 0}.read svg{flex:none;width:38px;height:38px;fill:none;stroke:#C96A3F;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.read b{display:block;font-size:20px}
 @media(max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--soft);padding-bottom:10px}.step>:first-child,.acts,.kind,.step .tag.end{grid-column:1/-1}.get li{grid-template-columns:minmax(0,1fr);gap:4px}.lat,.lat.aw{grid-template-columns:repeat(2,minmax(0,1fr))}.lat>:first-child{grid-column:1/-1}.topics{gap:8px}.topics button{padding:14px 12px}.topics span{display:none}.topics b{font-size:16px}figure{padding:18px 16px}.fix{grid-template-columns:minmax(0,1fr)}.steps button{padding:6px}}
 @media print{header,.steps,.nav,footer{display:none}}
 </style>
@@ -155,7 +156,7 @@ footer li{overflow-wrap:anywhere}
 <script>{
 'use strict';
 /* ---------- VERSION: change both parts with every update. The page, the brief and saved files all read them from here. ---------- */
-const VERSION={name:'SA02e',date:'2026-12-31'};
+const VERSION={name:'SA02f',date:'2026-12-31'};
 /* ---------- COURSE SETTINGS: edit this block for each course ---------- */
 const COURSE={
   instructor:'',      // how users reach the instructor, e.g. 'the course page'. Leave empty for the general wording.
@@ -696,13 +697,15 @@ const picks=()=>{const done=rated()&&apply()>0,N=apply(),n=all().filter(i=>!rate
    el('h3',{class:'part'},'How do you want to compare the solutions?'),
    el('div',{class:'ways',role:'group','aria-label':'How do you want to compare the solutions?'},[['rank','Rank them (suggested)','Put the solutions in order, one criterion at a time. Set weak ones aside as you go. You get a total for each, and the lowest is best.'],['score','Score them 1 to 10','Score every solution on every criterion. You get a matrix with averages, and the highest is best.']].map(([v,a,t])=>el('button',{type:'button',id:'m'+v,'aria-pressed':String(S.mode===v),onclick:()=>{S.mode=v;draw('m'+v)}},el('b',{},a),el('span',{},t+' About '+cost(c.length,v)+' decisions.')))),
    S.mode==='score'&&el('p',{class:'warn'},el('strong',{},'This takes noticeably more effort: '),'up to '+c.length*total()+' scores for '+total()+' solutions, plus a first score for each. Choose it if your course or client asks for the matrix, or if the decision is hard to reverse.'+(c.length<N?' The full matrix uses every criterion.':''))]].flat(9).filter(Boolean)};
+// The link to the guide. Its address is set in the guide folder of AI Partners Home
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 // Said once at the start, before any question, so that the effort is no surprise
 const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? See it at work'),
   el('p',{},'Three problems we took from start to finish, with what worked and what didn\'t:'),
   el('ul',{},[['grants','A tool to adapt grant materials','nonprofit'],['parking','A better parking area beside a sports venue','senior design'],['microplastics','Microplastics in sewage treatment','course project']].map(([h,t,k])=>el('li',{},el('a',{href:'use-cases.html#'+h},t),', '+k))),
   el('a',{class:'btn go',href:'use-cases.html'},'See the examples and other uses'),
-  el('p',{style:'margin:10px 0 0'},el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Read the guide to the AI Partners'),', a website drawn from a Gemini Notebook')),
+  guide('Want to know more?')),
  el('section',{class:'think','aria-labelledby':'thinkh'},el('h2',{id:'thinkh'},'This tool will ask you to think'),
   el('p',{},'It helps you weigh solutions, but it does not choose one for you. Expect about 10 minutes on this page, then usually 9 to 17 decisions in your AI chat. They take thought because they matter: they are what lets you explain and defend your choice.'),
   el('p',{},'Set aside about an hour when you are fresh. You can stop partway through the chat and come back to it.')));

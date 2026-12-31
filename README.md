@@ -1,4 +1,4 @@
-# Solution Alternatives Partner SA02e
+# Solution Alternatives Partner SA02f
 
 Last updated: 2026-12-31
 
@@ -13,6 +13,8 @@ Direct links open the page already set for one audience: add `#student`, `#nonpr
 Engineering criteria are in `CRIT` (from Knowledge Reference v02). Every other field takes ten from `LIB`, listed or reworded in `SETS`. Users can mark any of the ten n/a, which leaves it out, and add up to five of their own. Word every criterion so that more is better. `FIELDS` holds the disciplines, products and examples for each field. The number of decisions shown to users comes from `cost()`. If you change the stages in `brief()`, change `cost()` to match.
 
 New in SA02: a stage that checks each solution against what could go wrong, before ranking. It uses the list in a needs specification, or asks users for the three worst problems first. `SPECREAD` says what is carried over from a needs specification, and `TEST` holds the test checklist.
+
+**SA02f (2026-12-31)**: the guide link on the first screen has a book symbol and larger type.
 
 **SA02e (2026-12-31)**: links, on the first screen and in the footer, to the guide to the AI Partners, a website drawn from a Gemini Notebook. They go through a short page on AI Partners Home.
 
