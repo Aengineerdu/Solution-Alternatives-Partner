@@ -149,8 +149,8 @@ footer li{overflow-wrap:anywhere}
 <p>If your course requires the ten-criteria matrix, ask users to choose the engineering type and add no criteria of their own, then choose "All ten" and "Score 1 to 10" in step 5. The assistant then writes the matrix with Average and Delta, and a CSV file.</p>
 <p>Your course or organization's AI policy governs. Gemini work accounts require users to be 18 or older (Google, as of December 2026).</p></details>
 <details><summary>Sources</summary><p>The ten criteria, the matrix and the rules for users' choices come from the instructions (v03) and knowledge reference (v02) of the earlier chat version, called Solutions Alternatives Partner (November 15, 2026). This version adds the importance ratings and the step-by-step narrowing. Engineering projects use the ten criteria from the knowledge reference, two of them reworded so that more is always better. Each other type of project uses ten chosen from a larger list written for this page. Those lists are drafts. The check of what could go wrong, and the test checklist, come from the Needs Specification Partner (December 27, 2026).</p></details>
-<p><a href="https://aengineerdu.github.io/AI-Partners-Home/feedback/sa/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
-<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
+<p><a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/sa/">Give feedback (about 1 minute)</a> · Something not working? Email <a href="mailto:Jim@JEMHelp.info">Jim@JEMHelp.info</a></p>
+<p>Solution Alternatives Partner · <span class="ver"></span> · Draft for testing · <a href="use-cases.html">Use cases</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/">See all three AI Partners</a> · <a href="https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/">Guide to the AI Partners</a> · More from Jim Mitchell: <a href="https://www.jemhelp.net/">www.jemhelp.net</a></p>
 </div></footer>
 
 <script>{
@@ -572,9 +572,9 @@ ${S.way==='copy'?`2. There is nothing to save. The record stays in this chat. If
 ### How did the Solution Alternatives Partner work for you?
 **Please tell us. It takes about a minute, and you don't need to sign in:**
 
-**[Give feedback on the Solution Alternatives Partner](https://aengineerdu.github.io/AI-Partners-Home/feedback/sa)**
+**[Give feedback on the Solution Alternatives Partner](https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/sa)**
 
-If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home/feedback/sa"
+If that link opens a search page, copy this address into your browser instead: aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/sa"
 The last part of that text, from the horizontal line to the plain address, is the feedback request. Show it once in this chat, as the last thing in that reply, exactly as written. Keep the line above it, its large heading, its bold text and its blank lines, so that it stands apart from the list. Make "Give feedback" a link that people can click, to exactly the address given, and keep the plain address under it as ordinary text. Do not put it in the record. Never ask for ratings here, and never fill in the feedback form for the users.
 ${useful()?TEST:''}
 
@@ -595,7 +595,7 @@ YOUR TURN is always the last thing in the reply.`);
   return out.join('\n')}
 // What users can do after the record. Addresses are plain text, because some assistants turn full ones into search links
 const NEXT=()=>`
-4. To plan the work, open the Teamwork Partner page (aengineerdu.github.io/Teamwork-Partner) and attach this record there. Its open questions can become tasks.${useful()?`
+4. To plan the work, open the Teamwork Partner page (aengineerdu.github.io/Teamwork-Partner-JEMH-Claude) and attach this record there. Its open questions can become tasks.${useful()?`
 5. To test what you chose, or something you have found or built, reply: test checklist.`:''}`;
 const TEST=`
 TEST CHECKLIST
@@ -698,7 +698,7 @@ const picks=()=>{const done=rated()&&apply()>0,N=apply(),n=all().filter(i=>!rate
    el('div',{class:'ways',role:'group','aria-label':'How do you want to compare the solutions?'},[['rank','Rank them (suggested)','Put the solutions in order, one criterion at a time. Set weak ones aside as you go. You get a total for each, and the lowest is best.'],['score','Score them 1 to 10','Score every solution on every criterion. You get a matrix with averages, and the highest is best.']].map(([v,a,t])=>el('button',{type:'button',id:'m'+v,'aria-pressed':String(S.mode===v),onclick:()=>{S.mode=v;draw('m'+v)}},el('b',{},a),el('span',{},t+' About '+cost(c.length,v)+' decisions.')))),
    S.mode==='score'&&el('p',{class:'warn'},el('strong',{},'This takes noticeably more effort: '),'up to '+c.length*total()+' scores for '+total()+' solutions, plus a first score for each. Choose it if your course or client asks for the matrix, or if the decision is hard to reverse.'+(c.length<N?' The full matrix uses every criterion.':''))]].flat(9).filter(Boolean)};
 // The link to the guide. Its address is set in the guide folder of AI Partners Home
-const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
+const guide=q=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('aria-hidden','true');p.setAttribute('d','M16 8c-3-2-7-3-12-3v19c5 0 9 1 12 3 3-2 7-3 12-3V5c-5 0-9 1-12 3zM16 8v19');v.append(p);return el('p',{class:'read'},v,el('span',{},el('b',{},q+' ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/guide/',target:'_blank',rel:'noopener noreferrer'},'Open the guide')),'A website drawn from a Gemini Notebook'))};
 // Said once at the start, before any question, so that the effort is no surprise
 const think=()=>el('div',{class:'intro'},
  el('section',{class:'first','aria-labelledby':'firsth'},el('h2',{id:'firsth'},'First time here? See it at work'),
@@ -831,7 +831,7 @@ const views=[
     score&&['Matrix (CSV)','Holds your scores, averages and differences','Open it in Excel or Google Sheets to check it','Leave it. The record holds the same numbers.']].filter(Boolean).map(([h,...c])=>el('tr',{},el('th',{scope:'row'},h),c.map(x=>el('td',{},x)))))))],
   !word&&el('p',{},el('strong',{},'Changed your mind? '),'Choose "Yes, save documents" above before you close this page. It forgets your answers when you close it.'),
   el('p',{},el('strong',{},'Nothing needs to come back to this page today.'),' Come back if something changes, or if the record suggests another round.'),
-  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home/feedback/sa/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
+  el('p',{},'When you\'ve finished in '+A.n+', tell us how it went: ',el('a',{href:'https://aengineerdu.github.io/AI-Partners-Home-JEMH-Claude/feedback/sa/',target:'_blank',rel:'noopener noreferrer'},'Give feedback (about 1 minute)'),'.'),
   el('details',{id:'stuck'},el('summary',{},'Optional: ready-made replies, if you are not sure what to say'),
   el('p',{},'Each button copies a reply. Paste it into the same chat and send it.'),
   el('ul',{class:'get'},[['Explain a solution','Get a clearer picture before you judge it.','Explain the solution I name next in plain words: how it works, where something like it is used, and what could go wrong. Do not rank it. The solution is: '],
